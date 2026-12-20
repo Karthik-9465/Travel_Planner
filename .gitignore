@@ -1,0 +1,47 @@
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+*.env
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+db.sqlite3
+*.sqlite3
+staticfiles/
+media/
+.pytest_cache/
+.coverage
+htmlcov/
+backend/.ola_usage_counters.json
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# Playwright / Test outputs
+test-results/
+playwright-report/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Database backups
+*.backup*
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Local SQLite database without extension
+/backend/travel_planner
