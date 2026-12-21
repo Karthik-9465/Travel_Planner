@@ -150,27 +150,150 @@ VoyageAI implements a hybrid recommendation approach combining content-based and
 ```text
 Travel_Planner/
 │
-├── backend/
-│   ├── config/
-│   │   ├── settings/
-│   │   │   ├── base.py
-│   │   │   └── prod.py
-│   │   ├── token_blacklist_migrations/
-│   │   └── wsgi.py
-│   │
-│   ├── manage.py
-│   ├── requirements.txt
-│   ├── Dockerfile
-│   └── .env.example
-│
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   ├── package.json
-│   └── vite.config.ts
-│
 ├── .gitignore
-└── README.md
+├── docker-compose.yml
+├── README.md
+│
+└── backend/
+    ├── .dockerignore
+    ├── .env.example
+    ├── Dockerfile
+    ├── manage.py
+    ├── pytest.ini
+    ├── requirements.txt
+    │
+    ├── apps/
+    │   ├── accounts/
+    │   │   ├── migrations/
+    │   │   ├── admin.py
+    │   │   ├── apps.py
+    │   │   ├── models.py
+    │   │   ├── serializers.py
+    │   │   ├── urls.py
+    │   │   └── views.py
+    │   │
+    │   ├── analytics/
+    │   │   ├── apps.py
+    │   │   ├── urls.py
+    │   │   └── views.py
+    │   │
+    │   ├── budgets/
+    │   │   ├── migrations/
+    │   │   ├── admin.py
+    │   │   ├── apps.py
+    │   │   ├── models.py
+    │   │   ├── serializers.py
+    │   │   ├── services.py
+    │   │   ├── urls.py
+    │   │   └── views.py
+    │   │
+    │   ├── chatbot/
+    │   │   ├── migrations/
+    │   │   ├── admin.py
+    │   │   ├── apps.py
+    │   │   ├── budget_validator.py
+    │   │   ├── models.py
+    │   │   ├── serializers.py
+    │   │   ├── services.py
+    │   │   ├── urls.py
+    │   │   └── views.py
+    │   │
+    │   ├── destinations/
+    │   │   ├── management/
+    │   │   │   └── commands/
+    │   │   │       ├── seed_indian_destinations.py
+    │   │   │       └── seed_travel_data.py
+    │   │   ├── migrations/
+    │   │   ├── admin.py
+    │   │   ├── apps.py
+    │   │   ├── filters.py
+    │   │   ├── models.py
+    │   │   ├── serializers.py
+    │   │   ├── urls.py
+    │   │   └── views.py
+    │   │
+    │   ├── itinerary/
+    │   │   ├── migrations/
+    │   │   ├── admin.py
+    │   │   ├── apps.py
+    │   │   ├── models.py
+    │   │   ├── serializers.py
+    │   │   ├── services.py
+    │   │   ├── urls.py
+    │   │   └── views.py
+    │   │
+    │   ├── reviews/
+    │   │   ├── migrations/
+    │   │   ├── admin.py
+    │   │   ├── apps.py
+    │   │   ├── models.py
+    │   │   ├── serializers.py
+    │   │   ├── urls.py
+    │   │   └── views.py
+    │   │
+    │   ├── trips/
+    │   │   ├── migrations/
+    │   │   ├── admin.py
+    │   │   ├── apps.py
+    │   │   ├── models.py
+    │   │   ├── serializers.py
+    │   │   ├── urls.py
+    │   │   └── views.py
+    │   │
+    │   ├── weather/
+    │   │   ├── apps.py
+    │   │   ├── services.py
+    │   │   ├── urls.py
+    │   │   └── views.py
+    │   │
+    │   └── wishlist/
+    │       ├── migrations/
+    │       ├── admin.py
+    │       ├── apps.py
+    │       ├── models.py
+    │       ├── serializers.py
+    │       ├── urls.py
+    │       └── views.py
+    │
+    ├── common/
+    │   ├── exceptions.py
+    │   ├── models.py
+    │   ├── pagination.py
+    │   ├── permissions.py
+    │   ├── throttling.py
+    │   └── views.py
+    │
+    ├── config/
+    │   ├── settings/
+    │   │   ├── base.py
+    │   │   ├── dev.py
+    │   │   ├── prod.py
+    │   │   └── test.py
+    │   ├── token_blacklist_migrations/
+    │   │   ├── 0001_initial.py
+    │   │   ├── 0002_outstandingtoken_jti_hex.py
+    │   │   ├── 0003_auto_20171017_2007.py
+    │   │   ├── 0004_auto_20171017_2013.py
+    │   │   ├── 0005_remove_outstandingtoken_jti.py
+    │   │   ├── 0006_auto_20171017_2113.py
+    │   │   ├── 0007_auto_20171017_2214.py
+    │   │   ├── 0008_migrate_to_bigautofield.py
+    │   │   ├── 0010_fix_migrate_to_bigautofield.py
+    │   │   ├── 0011_linearizes_history.py
+    │   │   └── 0012_alter_outstandingtoken_user.py
+    │   ├── asgi.py
+    │   ├── celery.py
+    │   ├── urls.py
+    │   └── wsgi.py
+    │
+    ├── certs/
+    │   └── isrgrootx1.pem
+    │
+    └── tests/
+        ├── budget_edge_tests.py
+        ├── chatbot_api_tests.py
+        ├── chatbot_error_tests.py
+        └── chatbot_security_tests.py
 ```
 
 ---
