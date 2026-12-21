@@ -45,3 +45,8 @@ Thumbs.db
 
 # Local SQLite database without extension
 /backend/travel_planner
+
+# Database migration exports
+backend/sqlite_to_mysql*.json
+# Certificate and migration backup/cache files
+*.bak

@@ -3,6 +3,17 @@ from .base import *  # noqa: F401, F403
 
 DEBUG = False
 
+# TiDB Cloud TLS configuration
+DATABASES["default"]["OPTIONS"].update({
+    "ssl": {
+        "ca": os.getenv(
+            "DB_SSL_CA",
+            str(BASE_DIR / "certs" / "isrgrootx1.pem"),
+        ),
+        "check_hostname": True,
+    }
+})
+
 if SECRET_KEY == "dev-insecure-change-in-production":
     raise RuntimeError("DJANGO_SECRET_KEY must be configured in production.")
 
@@ -22,4 +33,9 @@ STORAGES = {
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
+}
+
+# TiDB-compatible Simple JWT migrations
+MIGRATION_MODULES = {
+    'token_blacklist': 'config.token_blacklist_migrations',
 }
